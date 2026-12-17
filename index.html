@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcolatore impasto pizza diretto</title>
+<meta name="claude:search" content="Calcolatore per impasto della pizza a metodo diretto, senza frigo, biga o poolish. Si scelgono stile, numero e peso dei panetti, tipo di farina, idratazione, sale, olio, ore di lievitazione, temperatura, tipo di lievito (fresco, secco attivo, istantaneo) e tipo di forno, con idratazione impostata in base a stile e forno. Permette di mescolare due farine con controllo di compatibilità. Include le farine Barilla e Mulino Caputo come Pizzeria, Nuvola, Nuvola Super, Cuoco e Manitoba Oro con proteine e forza W. Calcola grammi di ogni ingrediente, un procedimento passo passo che cambia con ogni impostazione, con gli orari calcolati dall’ora di infornata, e avvisi sulla forza della farina. Pagina chiara con colori pomodoro e basilico.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F4F2;--panel:#FFFFFF;--ink:#1B1B1B;--muted:#595957;--line:#D2D2CE;--accent:#B3261E;--basil:#1B1B1B;--warn-bg:#FFF4E5;--warn:#7A4100;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--panel:#1C1C1C;--ink:#F2F2F0;--muted:#A9A9A5;--line:#3A3A38;--accent:#E5675D;--basil:#F2F2F0;--warn-bg:#33270F;--warn:#F2C177;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121212;--panel:#1C1C1C;--ink:#F2F2F0;--muted:#A9A9A5;--line:#3A3A38;--accent:#E5675D;--basil:#F2F2F0;--warn-bg:#33270F;--warn:#F2C177;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+main{max-width:1080px;margin:0 auto;padding:2rem 1.25rem 3rem}
+h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:800;line-height:1.05;margin:0 0 .5rem;letter-spacing:-.02em}
+.intro{color:var(--muted);max-width:60ch;margin:0 0 2rem}
+.grid{display:grid;grid-template-columns:1fr;gap:1.5rem}
+@media(min-width:860px){.grid{grid-template-columns:1.1fr 1fr}.out{position:sticky;top:1rem;align-self:start}}
+fieldset{border:1px solid var(--line);border-radius:18px;padding:1.1rem 1.2rem 1.2rem;margin:0 0 1rem;background:var(--panel);box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -16px rgba(0,0,0,.2)}
+legend{float:left;width:100%;padding:0;margin-bottom:.1rem;font-weight:700;font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}legend+*{clear:both}
+label{display:block;font-size:.95rem;margin:.6rem 0 .25rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+select,input[type=number]{width:100%;font:inherit;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{float:right;font-weight:600;color:var(--ink)}
+:focus-visible{outline:3px solid var(--basil);outline-offset:2px}
+.out{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:22px;padding:1.4rem;box-shadow:0 12px 32px -18px rgba(0,0,0,.3)}
+
+select:hover,input[type=number]:hover{border-color:var(--muted)}
+.out h2{margin:0 0 1rem;font-size:1.4rem}
+.ing{display:flex;justify-content:space-between;align-items:baseline;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.ing b{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.ing span{color:var(--muted)}
+.tot{margin-top:.8rem;color:var(--muted);font-size:.95rem}
+.steps{margin:1.2rem 0 0;padding-left:1.2rem}
+.steps li{margin:.35rem 0}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:.7rem .9rem;margin-top:1rem;font-size:.95rem}
+.tip{color:var(--basil);font-size:.92rem;margin-top:.5rem}
+footer{margin-top:2.5rem;color:var(--muted);font-size:.9rem;max-width:75ch}
+footer h3{color:var(--ink);font-size:1rem;margin:0 0 .4rem}
+input[type=range]{height:28px;cursor:pointer}
+.warn{margin:0 0 .6rem}
+.btn{font:inherit;font-weight:600;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:.4rem 1rem;cursor:pointer}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.8rem}.head h2{margin:0}
+.stepper{display:flex;gap:.4rem}.stepper button{flex:0 0 2.6rem;font:inherit;font-size:1.2rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}.stepper input{text-align:center}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;margin:0 0 0 .9rem;padding:0 0 1rem 1.5rem;border-left:2px solid var(--line)}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps li::before{content:counter(s);position:absolute;left:-.95rem;top:-.1rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:.85rem;display:grid;place-items:center}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:.8rem;font-size:.92rem;z-index:5}
+.bar a{color:var(--bg);font-weight:700;white-space:nowrap}
+body{font-size:1.0625rem}label{font-weight:600}select,input[type=number],input[type=time]{min-height:46px}.ing b{font-size:2rem}.steps li{line-height:1.55}
+.ph{display:block;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.15rem}
+@media(min-width:860px){.bar{display:none}}
+@media(max-width:859px){main{padding-bottom:5.5rem}}
+[hidden]{display:none!important}
+.wiz{display:flex;gap:.4rem;margin-bottom:1rem}.wiz button{flex:1;font:inherit;font-weight:600;padding:.65rem .4rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--muted);cursor:pointer}.wiz button[aria-current=step]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.nav{display:flex;justify-content:space-between;gap:.6rem;margin:0 0 1rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.5rem;margin:.3rem 0 .6rem}.cards button{font:inherit;text-align:left;padding:.7rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer}.cards button b{display:block}.cards button small{color:var(--muted)}.cards button[aria-pressed=true]{border:2px solid var(--ink);background:var(--panel)}
+details.adv{margin:.9rem 0 0;border-top:1px solid var(--line);padding-top:.6rem}details.adv summary{cursor:pointer;font-weight:600}
+details.proc{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.4rem}details.proc summary{cursor:pointer;font-weight:700;font-size:1.1rem;padding:.7rem 0}
+.note{border-left:3px solid var(--line);padding:.4rem .8rem;margin:0 0 .6rem;color:var(--muted);font-size:.95rem}
+#cook{position:fixed;inset:0;z-index:20;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:.8rem;padding:calc(1rem + env(safe-area-inset-top,0px)) 1.2rem calc(1rem + env(safe-area-inset-bottom,0px))}
+#cook .txt{flex:1;overflow:auto;font-size:clamp(1.4rem,4.5vw,2.2rem);line-height:1.4;display:flex;flex-direction:column;justify-content:center}#cook .row2{display:flex;gap:.6rem}#cook .row2 .btn{flex:1;padding:.9rem}#cook .tm{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;margin:.3rem 0}
+@media print{fieldset,.bar,.btn,.wiz,.nav,#cook,.cards,details.adv{display:none!important}.out{border:none;box-shadow:none;position:static}}
+</style>
+</head>
+<body>
+<main>
+<h1>Impasto diretto per pizza</h1>
+<p class="intro">Tutto a temperatura ambiente, senza frigo, biga o poolish. Scegli farina, tempi e lievito: le dosi si aggiornano subito.</p>
+<div class="grid">
+<div>
+<fieldset><legend>Pizze</legend>
+<label for="stile">Stile</label>
+<select id="stile"><option value="nap">Napoletana</option><option value="rom">Romana (tonda, sottile e croccante)</option><option value="scar">Pizza di scarola (ripiena)</option><option value="teglia">In teglia</option><option value="pers">Personalizzato (imposti tu tutto)</option></select>
+<label for="ftype">Forno</label>
+<select id="ftype"><option value="casa">Forno di casa (in teglia)</option><option value="pietra">Forno di casa con pietra o acciaio</option><option value="fornetto">Fornetto elettrico per pizza (circa 400 °C)</option><option value="portatile">Forno portatile a gas o pellet (450–500 °C)</option><option value="legna">Forno a legna</option></select>
+<div class="row"><div><label for="n">Numero panetti</label><div class="stepper"><button type="button" data-d="-1" aria-label="Un panetto in meno">−</button><input id="n" type="number" min="1" max="100" value="4" inputmode="numeric"><button type="button" data-d="1" aria-label="Un panetto in più">+</button></div></div>
+<div><label for="peso">Peso panetto (g)</label><input id="peso" type="number" min="100" max="2000" value="250"></div></div>
+<div class="row" id="tegbox" hidden><div><label for="ta1" id="ta1l">Teglia, lato A (cm)</label><input id="ta1" type="number" min="10" max="100" value="30"></div><div id="ta2w"><label for="ta2">Lato B (cm)</label><input id="ta2" type="number" min="10" max="100" value="40"></div></div>
+<label for="fdisp">Oppure parti dalla farina che hai (g)</label><input id="fdisp" type="number" min="0" placeholder="Vuoto = usa il numero di panetti">
+</fieldset>
+<fieldset><legend>Farina e acqua</legend>
+<label for="farina">Tipo di farina</label>
+<select id="farina"></select>
+<label style="display:flex;gap:.5rem;align-items:center;margin-top:.8rem"><input type="checkbox" id="mix"> Mescola due farine</label>
+<div id="mixbox" hidden><label for="farina2">Seconda farina</label><select id="farina2"></select><label for="perc1">Quota della prima farina <span class="val" id="perc1V"></span></label><input id="perc1" type="range" min="5" max="95" step="1" value="70"><label for="perc2">Quota della seconda farina <span class="val" id="perc2V"></span></label><input id="perc2" type="range" min="5" max="95" step="1" value="30"></div>
+<p class="tip" id="finfo"></p>
+<label for="idr">Idratazione <span class="val" id="idrV"></span></label>
+<input id="idr" type="range" min="50" max="80" step="1">
+<div class="row"><div><label for="sale">Sale <span class="val" id="saleV"></span></label><input id="sale" type="range" min="2" max="3.5" step=".1" value="2.8"></div>
+<div><label for="olio">Olio EVO <span class="val" id="olioV"></span></label><input id="olio" type="range" min="0" max="5" step=".5" value="0"></div></div>
+</fieldset>
+<fieldset><legend>Lievitazione</legend>
+<label for="ore">Ore totali <span class="val" id="oreV"></span></label>
+<input id="ore" type="range" min="2" max="24" step="1" value="8">
+<label for="temp">Temperatura della stanza <span class="val" id="tempV"></span></label>
+<input id="temp" type="range" min="16" max="30" step="1" value="22">
+<label for="liev">Tipo di lievito</label>
+<select id="liev"><option value="fresco">Lievito di birra fresco</option><option value="attivo">Lievito secco attivo (da riattivare)</option><option value="ist">Lievito secco istantaneo</option></select>
+<label for="imp">Come impasti</label>
+<select id="imp"><option value="2">A mano</option><option value="6">Planetaria</option><option value="9">Impastatrice a spirale</option></select>
+<label for="forno">Voglio infornare alle</label>
+<input id="forno" type="time" value="20:00" style="width:100%;font:inherit;padding:.55rem .65rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)">
+</fieldset>
+</div>
+<section class="out" id="ricetta">
+<div class="head"><h2>La tua ricetta</h2><span><button type="button" class="btn" id="cuc">Modalità cucina</button> <button type="button" class="btn" id="copia">Copia</button></span></div>
+<div id="avvisi"></div>
+<div id="ris"></div>
+<details class="proc" id="proc"><summary id="psum">Procedimento</summary>
+<ol class="steps" id="steps" style="margin-top:1rem"></ol></details>
+</section>
+</div>
+</main>
+<div class="bar"><span id="barT" aria-live="polite"></span><a href="#ricetta">Vedi ricetta</a></div>
+<script>
+const F={debole:{g:"Generiche",n:"00 debole",w:"170–220",p:"9,5–11",r:[55,60],max:6,d:58},media:{g:"Generiche",n:"00 media",w:"240–290",p:"11,5–12,5",r:[58,65],max:12,d:62},forte:{g:"Generiche",n:"0 forte",w:"300–350",p:"13–13,5",r:[62,70],max:24,d:65},manitoba:{g:"Generiche",n:"Manitoba",w:"350+",p:"14–15",r:[65,75],max:24,d:70},t1:{g:"Generiche",n:"Tipo 1",w:"260–300",p:"12–13",r:[62,70],max:12,d:66},integrale:{g:"Generiche",n:"Tipo 2 / integrale",w:"variabile",p:"12–13",r:[68,78],max:10,d:72},cpizzeria:{g:"Mulino Caputo",n:"Caputo Pizzeria (00, sacco professionale)",w:"260–270",p:"12,5",r:[58,65],max:12,d:62},cnuvola:{g:"Mulino Caputo",n:"Caputo Nuvola (0)",w:"270–290",p:"12,5",r:[62,70],max:14,d:65},ccuoco:{g:"Mulino Caputo",n:"Caputo Cuoco / Saccorosso (00)",w:"300–320",p:"13",r:[60,68],max:24,d:64},cprossa:{g:"Mulino Caputo",n:"Caputo Pizzeria rossa (00, 1 kg uso domestico)",w:"260–280",p:"12,5",r:[58,65],max:12,d:62},cnsuper:{g:"Mulino Caputo",n:"Caputo Nuvola Super (0)",w:"320–340",p:"13,5",r:[66,75],max:24,d:70},cmanitoba:{g:"Mulino Caputo",n:"Caputo Manitoba Oro (0)",w:"360–380",p:"14",r:[65,75],max:24,d:70},cintegrale:{g:"Mulino Caputo",n:"Caputo con germe e crusca (integrale)",w:"170–190",p:"13",r:[65,75],max:6,d:70}};
+const S={nap:{p:250,o:0,i:60,n:4},rom:{p:180,o:4,i:56,n:4},scar:{p:850,o:4,i:55,n:1},teglia:{p:600,o:3,i:75,n:1}};const OV={casa:4,pietra:3,fornetto:1,portatile:0,legna:0};
+const $=id=>document.getElementById(id);
+F.b00={g:"Barilla",n:"Barilla Farina 00",w:"170–200 (stima)",p:"11",r:[55,60],max:6,d:57};F.bman={g:"Barilla",n:"Barilla Manitoba (0)",w:"oltre 350",p:"13,5",r:[65,75],max:24,d:68};
+F.tgpizza={g:"Tre Grazie (Progeo)",n:"Tre Grazie Pizza",w:"260–280",p:"n.d.",r:[58,65],max:12,d:62};F.tg00={g:"Tre Grazie (Progeo)",n:"Tre Grazie Tipo 00",w:"160–180",p:"n.d.",r:[52,58],max:4,d:55};F.tg0={g:"Tre Grazie (Progeo)",n:"Tre Grazie Tipo 0 Mille usi",w:"160–180",p:"n.d.",r:[52,58],max:4,d:55};F.tgbio={g:"Tre Grazie (Progeo)",n:"Tre Grazie Tipo 00 Bio",w:"145–215",p:"n.d.",r:[52,60],max:5,d:56};
+const WN={debole:[195,10.2],media:[265,12],forte:[325,13.2],manitoba:[370,14.5],t1:[280,12.5],integrale:[230,12.5],cpizzeria:[265,12.5],cnuvola:[280,12.5],ccuoco:[310,13],cprossa:[270,12.5],cnsuper:[330,13.5],cmanitoba:[370,14],cintegrale:[180,13],b00:[185,11],bman:[360,13.5],tgpizza:[270,12],tg00:[170,10],tg0:[170,10],tgbio:[180,10]};
+const fs=$("farina"),fs2=$("farina2"),grp={};for(const k in F){const f=F[k];if(!grp[f.g]){grp[f.g]=document.createElement("optgroup");grp[f.g].label=f.g;fs.append(grp[f.g])}const o=document.createElement("option");o.value=k;o.textContent=f.n;grp[f.g].append(o)}
+fs2.innerHTML=fs.innerHTML;fs2.value="cmanitoba";fs.value="media";$("idr").value=F.media.d;
+const tgt=()=>{const s=S[$("stile").value];return s?Math.min(80,s.i+OV[$("ftype").value]):blend().d};
+let man=false;$("idr").addEventListener("input",()=>{man=true});
+const setD=()=>{$("idr").value=tgt();man=false;calc()};const setF=()=>{if(!man)$("idr").value=tgt();calc()};$("ftype").onchange=setD;fs.onchange=setF;fs2.onchange=setF;$("mix").onchange=setF;$("perc1").addEventListener("input",()=>{$("perc2").value=100-$("perc1").value});$("perc2").addEventListener("input",()=>{$("perc1").value=100-$("perc2").value});
+$("stile").onchange=()=>{const s=S[$("stile").value];if(s){$("peso").value=s.p;$("olio").value=s.o;$("n").value=s.n;if($("stile").value==="scar")$("ta1").value=28;if($("stile").value==="teglia"){$("ta1").value=30;$("ta2").value=40}}setD()};
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",calc));
+function blend(){const on=$("mix").checked;$("mixbox").hidden=!on;if(!on)return F[fs.value];const a=F[fs.value],b=F[fs2.value],q=+$("perc2").value/100,wa=WN[fs.value],wb=WN[fs2.value];$("perc2V").textContent=Math.round(q*100)+"%";$("perc1V").textContent=Math.round((1-q)*100)+"%";const W=Math.exp((1-q)*Math.log(wa[0])+q*Math.log(wb[0])),P=(1-q)*wa[1]+q*wb[1],lin=(x,y)=>Math.round((1-q)*x+q*y);return{mix:1,q,W,r:[lin(a.r[0],b.r[0]),lin(a.r[1],b.r[1])],max:W<200?6:W<250?8:W<290?12:W<320?18:24,d:lin(a.d,b.d),p:"≈ "+fmt(P,1),w:"≈ "+fmt(W)}}
+function frescoPct(h,t){const p=1.82/Math.pow(h,1.2)*Math.exp(-0.085*(t-23));return Math.min(2.5,Math.max(.02,p))}
+const fmt=(x,d=0)=>x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
+function calc(){
+let n=Math.max(1,Math.round(+$("n").value)||1);const stl=$("stile").value,tg=stl==="teglia",sc=stl==="scar";$("tegbox").hidden=!(tg||sc);$("ta2w").hidden=sc;$("ta1l").textContent=sc?"Teglia tonda, diametro (cm)":"Teglia, lato A (cm)";if(tg)$("peso").value=Math.round((+$("ta1").value||30)*(+$("ta2").value||40)*.55);if(sc)$("peso").value=Math.round(Math.PI*Math.pow((+$("ta1").value||28)/2,2)*1.38);
+const peso=Math.max(50,+$("peso").value||250),f=blend();
+const idr=+$("idr").value,sale=+$("sale").value,olio=+$("olio").value,ore=+$("ore").value,t=+$("temp").value,lv=$("liev").value;
+$("idrV").textContent=idr+"%";$("saleV").textContent=fmt(sale,1)+"%";$("olioV").textContent=fmt(olio,1)+"%";$("oreV").textContent=ore+" h";$("tempV").textContent=t+" °C";
+const sh={rom:-5,scar:-6,teglia:5}[stl]||0,rr=[f.r[0]+sh,f.r[1]+sh],mx=Math.max(2,Math.round(f.max*Math.min(1.3,Math.pow(2,(22-t)/8))));
+$("finfo").textContent=`${f.mix?"Miscela · ":""}Proteine ${/\d/.test(f.p)?f.p+"%":"non indicate"} · forza W ${f.w} · idratazione consigliata per questo stile ${rr[0]}–${rr[1]}% · fino a circa ${mx} h a ${t} °C`;
+const fr=frescoPct(ore,t),k={fresco:1,attivo:.4,ist:.33}[lv],yp=fr*k;
+const fd=+$("fdisp").value;if(fd>0){n=Math.max(1,Math.floor(fd*(1+idr/100+sale/100+olio/100+yp/100)/peso));$("n").value=n}
+const tot=n*peso,fa=tot/(1+idr/100+sale/100+olio/100+yp/100);
+const g={farina:fa,acqua:fa*idr/100,sale:fa*sale/100,olio:fa*olio/100,lievito:fa*yp/100};
+const nomeL={fresco:"Lievito fresco",attivo:"Lievito secco attivo",ist:"Lievito secco istantaneo"}[lv];
+let h=`<div class="ing"><span>Farina</span><b>${fmt(g.farina)} g</b></div>${f.mix?`<p class="tot">Di cui ${fmt(g.farina*(1-f.q))} g di ${F[fs.value].n} e ${fmt(g.farina*f.q)} g di ${F[fs2.value].n}</p>`:""}<div class="ing"><span>Acqua</span><b>${fmt(g.acqua)} g</b></div><div class="ing"><span>Sale</span><b>${fmt(g.sale,1)} g</b></div>`;
+h+=`<div class="ing"><span>Olio EVO</span><b>${fmt(g.olio,1)} g</b></div>`;
+h+=`<div class="ing"><span>${nomeL}</span><b>${fmt(g.lievito,2)} g</b></div><p class="tot">Impasto totale ${fmt(tot)} g · ${n} ${n===1?"panetto":"panetti"} da ${fmt(peso)} g · lievito ${fmt(yp,2)}% sulla farina</p>`;
+if(g.lievito<.5){const x=g.lievito*100;h+=`<p class="tip">Dose piccola da pesare: sciogli 1 g di lievito in 100 g d’acqua, mescola e prelevane ${fmt(x,1)} g. Poi aggiungi solo ${fmt(g.acqua-x)} g d’acqua invece di ${fmt(g.acqua)} g.</p>`}
+const ta=Math.min(40,Math.max(4,72-2*t-(+$("imp").value)));h+=`<p class="tip">Temperatura dell’acqua consigliata: circa ${fmt(ta)} °C, per avere l’impasto intorno ai 24 °C a fine lavorazione.</p>`;
+$("ris").innerHTML=h;
+const st=$("stile").value,im=$("imp").value,pu=Math.max(1,Math.round(ore*(ore<=4?.4:.3))),ap=ore-pu;
+const kt={"2":30,"6":25,"9":20}[im],fo=$("forno").value;let t0=null;if(fo){const[a,b]=fo.split(":").map(Number);t0=a*60+b-ore*60-kt}
+const ck=m=>{if(t0===null)return"";const pv=t0+m<0?" (giorno prima)":"";m=((Math.round(t0+m)%1440)+1440)%1440;return`<b>${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}${pv}</b> – `};
+const sm=g.lievito<.5,ix=lv==="ist"&&!sm,L=[],rf=ix?"la farina":"il resto della farina";const wa=sm?g.acqua-g.lievito*100:g.acqua,wh=wa*(idr>=68?.2:.1),w1=wa-wh;
+L.push(`${ck(0)}Porta l’acqua (${fmt(sm?g.acqua-g.lievito*100:g.acqua)} g) a circa ${fmt(ta)} °C.`);
+if(sm)L.push(`Sciogli 1 g di ${nomeL.toLowerCase()} in 100 g d’acqua${lv==="attivo"?" tiepida (circa 35 °C) e aspetta 10 minuti":""}, mescola e prelevane ${fmt(g.lievito*100,1)} g: è la tua dose di lievito.`);else if(lv==="attivo")L.push(`Riattiva ${fmt(g.lievito,2)} g di lievito secco attivo in 30–40 g di quest’acqua, tiepida (circa 35 °C), per 10 minuti, finché fa schiuma.`);else if(lv==="ist")L.push(`Mescola ${fmt(g.lievito,2)} g di lievito istantaneo direttamente nella farina: non va riattivato.`);else L.push(`Sbriciola ${fmt(g.lievito,2)} g di lievito fresco.`);
+L.push(ix?`Versa ${fmt(w1)} g d’acqua nella ciotola (non tutta subito: ${fmt(wh)} g li tieni da parte) e sciogli ${fmt(g.sale,1)} g di sale.`:`Versa ${fmt(w1)} g d’acqua (non tutta subito: ${fmt(wh)} g li tieni da parte), sciogli ${fmt(g.sale,1)} g di sale, aggiungi circa ${fmt(g.farina*.1)} g di farina e poi il lievito (sale e lievito non devono restare a contatto diretto per più di 5 minuti).`);
+const KN={"2":`Aggiungi ${rf} poco alla volta e impasta a mano 15–20 minuti, finché l’impasto è liscio e non appiccicoso.`,"6":`Con il gancio a velocità bassa aggiungi ${rf} a poco a poco e impasta fino a ottenere un’unica massa compatta (anche 15–20 minuti, in base alla macchina).`,"9":`In prima velocità aggiungi ${rf} a pioggia in circa 10 minuti, poi passa in seconda per 5–10 minuti, fino a impasto liscio e incordato.`};L.push(KN[im]);
+L.push(`Durante l’impasto, appena la farina è assorbita e l’impasto comincia a legare, aggiungi a filo i ${fmt(wh)} g d’acqua tenuti da parte, un po’ alla volta: aspetta che ogni aggiunta sia assorbita prima di versare la successiva, perché ogni farina assorbe l’acqua in modo diverso.${idr>=68?" Con un’idratazione del "+idr+"% procedi con piccole aggiunte e fermati se l’impasto diventa troppo molle.":""}`);
+if(olio>0)L.push(`Per ultimo aggiungi ${fmt(g.olio,1)} g di olio a filo e impasta finché è assorbito.`);
+L.push(`${ck(kt)}Puntata: ${pu} h in massa, coperto con pellicola o un panno umido, a ${t} °C.${st==="nap"?" Il disciplinare AVPN prevede 2 ore in massa.":""}${idr>=65&&pu>=2?" Nella prima ora fai 2–3 serie di pieghe ogni 20 minuti per dare forza all’impasto.":""}`);
+L.push(st==="scar"?`${ck(kt+pu*60)}Dividi l’impasto in ${n} ${n===1?"pizza":"pizze"} da ${fmt(peso)} g; ogni pizza in due palle (${fmt(peso*.6)} g per la base, ${fmt(peso*.4)} g per il coperchio) e lascia in appretto ${ap} h, coperte, a ${t} °C.`:st==="teglia"?`${ck(kt+pu*60)}Dividi in ${n} ${n===1?"pezzo":"pezzi"} da ${fmt(peso)} g, chiudi a palla senza stringere e lascia in appretto ${ap} h in contenitori chiusi, a ${t} °C.`:`${ck(kt+pu*60)}${st==="nap"?"Dividi a mano l’impasto (staglio) e forma":"Forma"} ${n} ${n===1?"panetto":"panetti"} da ${fmt(peso)} g e lascia in appretto ${ap} h, coperti, a ${t} °C.${st==="nap"?" Il disciplinare indica 4–6 ore in contenitori chiusi e panetti da usare entro le 6 ore successive.":""}`);
+const ovn=$("ftype").value,ST={nap:"Stendi a mano dal centro verso i bordi lasciando il cornicione, senza mattarello.",teglia:"Trasferisci ogni pezzo in una teglia unta, allarga con i polpastrelli e lascia rilassare 30 minuti.",scar:`Prepara il ripieno (circa ${fmt(g.farina)}–${fmt(g.farina*2)} g di scarola pulita, in base a quanto lo vuoi ricco): cuocila in padella con aglio e olio per circa 10 minuti, con olive, capperi, acciughe, pinoli e uvetta. Il ripieno deve essere asciutto, non acquoso: scolalo bene e fallo raffreddare. Stendi la base col mattarello, foderane una teglia unta, riempila lasciando libero qualche centimetro, copri con il secondo disco, sigilla i bordi, spennella d’olio e pratica qualche taglio per far uscire il vapore.`,rom:"Stendi con il mattarello fino a 2–3 mm di spessore, sottile fino al bordo, senza cornicione.",pers:"Quando i panetti sono gonfi e morbidi, stendili."};
+const BK=st==="scar"?{casa:"Cuoci a 200 °C in forno statico, a mezza altezza, per 30–40 minuti (a 180 °C servono 45–50), finché è ben dorata. Lasciala intiepidire prima di tagliarla.",pietra:"Cuoci a 200 °C in forno statico, con la teglia sul ripiano medio, per 30–40 minuti (a 180 °C servono 45–50), finché è ben dorata. Lasciala intiepidire prima di tagliarla.",fornetto:"Cuoci a calore moderato per 15–20 minuti: è una pizza ripiena, pensata per il forno di casa.",portatile:"Cuoci a fiamma bassa per 15–20 minuti girando la teglia: è una pizza ripiena, pensata per il forno di casa.",legna:"Cuoci all’imbocco del forno, a calore moderato, per 15–20 minuti girandola spesso."}[ovn]:st==="rom"?{casa:"Cuoci al massimo (250–300 °C) sul ripiano più basso per 8–12 minuti, finché è dorata e croccante.",pietra:"Preriscalda pietra o acciaio al massimo per 45–60 minuti e cuoci 5–8 minuti, finché è croccante.",fornetto:"Cuoci a 350–400 °C per 3–4 minuti.",portatile:"Cuoci a circa 350 °C, con fiamma più bassa che per la napoletana, per 2–3 minuti.",legna:"Cuoci a 300–350 °C per 2–3 minuti: più piano della napoletana, così diventa croccante."}[ovn]:st==="teglia"?{casa:"Cuoci a 250 °C sul ripiano più basso per 12–15 minuti, poi condisci e termina la cottura per 5–8 minuti.",pietra:"Cuoci a 250 °C con la teglia appoggiata sulla pietra per 10–12 minuti, poi condisci e termina la cottura.",fornetto:"Cuoci girando la teglia a metà cottura, seguendo le istruzioni del fornetto.",portatile:"Cuoci a fiamma bassa girando spesso la teglia e controllando che il fondo non bruci.",legna:"Cuoci all’imbocco del forno, lontano dalla brace, girando spesso la teglia: servono alcuni minuti."}[ovn]:{casa:"Cuoci al massimo (250–300 °C) sul ripiano più basso, in teglia ben calda, per 6–10 minuti; se il forno lo permette, accendi il grill negli ultimi minuti.",pietra:"Preriscalda pietra o acciaio al massimo per 45–60 minuti e cuoci 5–8 minuti, con il grill alla fine per colorare il cornicione.",fornetto:"Porta il fornetto a circa 400 °C e cuoci 2–4 minuti.",portatile:"Porta la pietra a 400–450 °C e cuoci 60–90 secondi, girando la pizza ogni 20–30 secondi.",legna:"Cuoci a 430–485 °C per 60–90 secondi, come indicato dal disciplinare, girando la pizza per una cottura uniforme."}[ovn];
+const PH={casa:30,pietra:60,fornetto:20,portatile:25,legna:120}[ovn];L.push(`${ck(ore*60+kt-PH)}Accendi il forno: servono circa ${PH>=120?"1–2 ore":PH+" minuti"} per arrivare in temperatura.`);
+L.push(`${ck(ore*60+kt)}${ST[st]||ST.pers} ${BK}`);
+
+$("steps").innerHTML=L.map(x=>{const pl=x.replace(/<[^>]+>/g,"").replace(/^[\d:]+( \(giorno prima\))? – /,"");const p=[[/^Porta l/,"Impasto"],[/^Puntata/,"Puntata"],[/^(Dividi|Forma)/,"Staglio e appretto"],[/^Accendi il forno/,"Cottura"]].find(a=>a[0].test(pl));return`<li>${p?`<span class="ph">${p[1]}</span>`:""}${x}</li>`}).join("");
+syncCards();renderReco();$("psum").textContent=`Procedimento · ${L.length} passaggi`;$("barT").textContent=`${fmt(g.farina)} g farina · ${fmt(g.acqua)} g acqua · ${fmt(g.lievito,2)} g lievito`;
+try{const o={};document.querySelectorAll("input,select").forEach(e=>{if(e.id)o[e.id]=e.type==="checkbox"?e.checked:e.value});localStorage.setItem("pizza-calc",JSON.stringify(o))}catch(e){}
+const w=[];
+if(idr>rr[1]){const sg=Object.keys(F).filter(k=>F[k].r[0]+sh<=idr&&idr<=F[k].r[1]+sh).map(k=>F[k].n).slice(0,3);w.push(`La farina scelta non regge il ${idr}% d’acqua: il massimo consigliato è ${rr[1]}%. L’impasto rischia di essere appiccicoso e di non tenere la forma.${sg.length?" Farine adatte a questa idratazione: "+sg.join(", ")+".":" Abbassa l’idratazione."}`)}
+else if(idr<rr[0])w.push(`Con il ${idr}% d’acqua questa farina dà un impasto duro: il minimo consigliato è ${rr[0]}%.`);
+const ov=$("ftype").value;if((st==="teglia"||st==="scar")&&(ov==="portatile"||ov==="fornetto"))w.push("Una teglia grande di solito non entra in questo forno: controlla le misure o usa il forno di casa.");if(st!=="teglia"&&st!=="scar"&&(ov==="portatile"||ov==="fornetto")&&peso>250)w.push("La pietra di questo forno misura circa 30 cm: panetti da 200–240 g sono più facili da stendere e infornare.");
+if(ore>mx)w.push(`A ${t} °C questa farina regge circa ${mx} h di lievitazione: con ${ore} h rischi un impasto sfibrato. Riduci le ore o scegli una farina più forte.`);
+if(t>=27&&ore>=12)w.push("Con stanze così calde le lievitazioni lunghe sono difficili da controllare: controlla l’impasto spesso.");
+if(f.mix){const a1=fs.value,b1=fs2.value,i1=/integrale/.test(a1),i2=/integrale/.test(b1);
+if(a1===b1)w.push("Hai scelto due volte la stessa farina: la miscela non cambia nulla.");
+const rw=Math.max(WN[a1][0],WN[b1][0])/Math.min(WN[a1][0],WN[b1][0]);if(rw>1.6)w.push("Le due farine hanno forza molto diversa. Si può fare (è il modo classico per rinforzare una farina debole), ma impasta più a lungo e regola l’acqua guardando l’impasto.");
+const qi=(i1?1-f.q:0)+(i2?f.q:0);if(qi>.5)w.push(`Integrale al ${Math.round(qi*100)}%: oltre il 50% la pizza viene densa e poco sviluppata. Meglio restare tra il 20 e il 40%.`);}
+if($("stile").value==="nap"){const ids=f.mix?[fs.value,fs2.value]:[fs.value];if(ids.some(x=>/manitoba|integrale|t1|bman/.test(x)))w.push("Il disciplinare della pizza napoletana prevede farina 00, eventualmente con un po’ di tipo 0: Manitoba, tipo 1 o integrale la rendono non conforme.");else if(!f.mix&&/cnuvola|cnsuper|forte|tg0/.test(fs.value))w.push("Per il disciplinare napoletano la base è una farina 00: una tipo 0 da sola non è conforme, si può usare solo in aggiunta.")}
+if(st==="nap"&&(peso<180||peso>250))w.push("Per il disciplinare i panetti della napoletana pesano 180–250 g (AVPN: circa 200 g per pizze da 22–24 cm, 280 g per 28–35 cm).");
+const tm=+$("tmis").value;if(tm>0){const r=Math.exp(.085*(tm-t)/2);if(tm<22||tm>26)w.push(`Impasto a ${fmt(tm,1)} °C (obiettivo 23–25 °C): la lievitazione sarà circa ${Math.round(Math.abs(r-1)*100)}% ${r<1?"più lenta":"più veloce"}. Considera circa ${fmt(ore/r,1)} h invece di ${ore} h.`)}
+const sl=g.sale/g.acqua*1000;if($("stile").value==="nap"&&(sl<40||sl>60))w.push(`Il disciplinare AVPN indica 40–60 g di sale per litro d’acqua: qui sono ${fmt(sl)} g.`);
+if(fr>=2.5)w.push("Tempo molto breve: il lievito è al massimo consigliato e il sapore sarà meno sviluppato.");
+const soft=/disciplinare|pietra di questo forno|Tempo molto breve|stanze così calde|Hai scelto|forza molto diversa|Impasto a/;$("avvisi").innerHTML=w.map(x=>soft.test(x)?`<div class="note">${x}</div>`:`<div class="warn"><b>Attenzione:</b> ${x}</div>`).join("");
+}
+const fsets=[...document.querySelectorAll(".grid > div:first-child > fieldset")];let stp=0;
+const wiz=document.createElement("div");wiz.className="wiz";["Pizza","Farina","Lievitazione"].forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=(i+1)+" · "+n;b.onclick=()=>go(i);wiz.append(b)});fsets[0].before(wiz);
+const nav=document.createElement("div");nav.className="nav";nav.innerHTML='<button type="button" class="btn" id="bk">Indietro</button><button type="button" class="btn" id="nx">Avanti</button>';fsets[2].after(nav);
+function go(i){stp=i;fsets.forEach((f,k)=>f.hidden=k!==i);[...wiz.children].forEach((b,k)=>k===i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));$("bk").hidden=i===0;$("nx").textContent=i===2?"Vai alla ricetta":"Avanti"}
+$("bk").onclick=()=>go(stp-1);$("nx").onclick=()=>{if(stp<2)go(stp+1);else $("ricetta").scrollIntoView({behavior:"smooth"})};go(0);
+const sel=$("stile"),DESC={nap:"Cornicione alto, 250 g",rom:"Sottile e croccante, 180 g",scar:"Ripiena, in teglia tonda",teglia:"Alta e morbida, in teglia",pers:"Imposti tu ogni valore"};
+sel.hidden=true;const cds=document.createElement("div");cds.className="cards";
+[...sel.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.dataset.v=o.value;b.innerHTML=`<b>${o.textContent.replace(/ \(.*\)/,"")}</b><small>${DESC[o.value]}</small>`;b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event("change"))};cds.append(b)});sel.before(cds);
+function syncCards(){cds.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===sel.value))}
+const reco=document.createElement("div");$("finfo").after(reco);
+function renderReco(){const st=sel.value,WR={nap:[260,330],rom:[220,290],scar:[270,340],teglia:[320,380]}[st];if(!WR){reco.innerHTML="";return}
+const t=+$("temp").value,ore=+$("ore").value,idr=+$("idr").value,sh={rom:-5,scar:-6,teglia:5}[st]||0,N=/forte|manitoba|t1|integrale|cnuvola|cnsuper|cintegrale|bman|tg0/,mid=(WR[0]+WR[1])/2;
+const hrs=k=>Math.round(F[k].max*Math.min(1.3,Math.pow(2,(22-t)/8))),fit=k=>idr>=F[k].r[0]+sh&&idr<=F[k].r[1]+sh;
+const c=Object.keys(F).filter(k=>WN[k]&&WN[k][0]>=WR[0]&&WN[k][0]<=WR[1]&&!(st==="nap"&&N.test(k))),strict=c.filter(k=>fit(k)&&hrs(k)>=ore);
+const list=(strict.length?strict:c.filter(k=>fit(k)||hrs(k)>=ore)).sort((a,b)=>Math.abs(WN[a][0]-mid)-Math.abs(WN[b][0]-mid)).slice(0,4);
+reco.innerHTML=list.length?`<p class="tip">Farine consigliate per questo stile, con ${ore} h e ${idr}% d’acqua${strict.length?"":" (nessuna copre tutto: queste sono le più vicine)"}.${st==="nap"?" La napoletana richiede una 00.":""}</p><div class="cards">`+list.map(k=>`<button type="button" data-k="${k}" aria-pressed="${fs.value===k&&!$("mix").checked}"><b>${F[k].n}</b><small>W ${F[k].w}${/\d/.test(F[k].p)?" · "+F[k].p+"% proteine":""}</small></button>`).join("")+"</div>":`<p class="tip">Nessuna farina della lista è adatta a queste impostazioni: riduci le ore o cambia l’idratazione.</p>`;
+reco.querySelectorAll("button").forEach(b=>b.onclick=()=>{$("mix").checked=false;fs.value=b.dataset.k;fs.dispatchEvent(new Event("change"))})}
+function wrapR(a,b,t){const d=document.createElement("details");d.className="adv";d.innerHTML="<summary>"+t+"</summary>";a.before(d);let n=a;while(n){const nx=n.nextSibling;d.append(n);if(n===b)break;n=nx}return d}
+wrapR($("mix").parentElement,$("mixbox"),"Miscela di due farine");wrapR($("sale").closest(".row"),$("sale").closest(".row"),"Sale e olio");wrapR(document.querySelector("label[for=fdisp]"),$("fdisp"),"Parti dalla farina che hai");
+const dm=wrapR(document.querySelector("label[for=imp]"),$("imp"),"Metodo d’impasto e temperatura");
+dm.insertAdjacentHTML("beforeend",'<label for="tmis">Temperatura reale dell’impasto (°C)</label><input id="tmis" type="number" min="10" max="35" step="0.5" placeholder="Misurala a fine impasto"><p class="tip">Obiettivo: 23–25 °C. Se è diversa, il calcolatore stima il tempo di lievitazione.</p>');$("tmis").addEventListener("input",calc);
+const tb=document.createElement("button");tb.type="button";tb.className="btn";tb.textContent="Tema chiaro/scuro";tb.style.cssText="float:right;font-size:.85rem";document.querySelector("h1").before(tb);
+tb.onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark";try{localStorage.setItem("pizza-theme",r.dataset.theme)}catch(e){}};
+try{const th=localStorage.getItem("pizza-theme");if(th)document.documentElement.dataset.theme=th}catch(e){}
+const ck2=document.createElement("div");ck2.id="cook";ck2.hidden=true;ck2.innerHTML='<div class="row2"><button type="button" class="btn" id="cx">Chiudi</button><span id="cn" style="flex:2;text-align:center;align-self:center"></span></div><div class="txt" id="ct"></div><div id="cm"></div><div class="row2"><button type="button" class="btn" id="cp">Indietro</button><button type="button" class="btn" id="cs">Avanti</button></div>';document.body.append(ck2);
+let ci=0,tmr=null,wl=null;const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+function showC(){clearInterval(tmr);const li=[...$("steps").children];if(!li.length)return;ci=Math.max(0,Math.min(li.length-1,ci));$("cn").textContent=`Passo ${ci+1} di ${li.length}`;const x=li[ci],ph=x.querySelector(".ph");$("ct").innerHTML=(ph?`<div class="ph">${ph.textContent}</div>`:"")+x.innerHTML.replace(/<span class="ph">.*?<\/span>/,"");
+const tx=x.textContent,h=tx.match(/(\d+) h/),mi=tx.match(/(\d+)(?:–(\d+))? minuti/);let m=null;if(h&&/Puntata|appretto/.test(tx))m=+h[1]*60;else if(mi)m=Math.round((+mi[1]+(+mi[2]||+mi[1]))/2);
+$("cm").innerHTML=m?`<div class="tm" id="tv">${fmtT(m*60)}</div><button type="button" class="btn" id="tg">Avvia timer da ${m} min</button>`:"";if(m)$("tg").onclick=()=>startT(m);$("cp").disabled=ci===0;$("cs").textContent=ci===li.length-1?"Fine":"Avanti"}
+function startT(m){clearInterval(tmr);const end=Date.now()+m*60000,tv=$("tv");const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));tv.textContent=fmtT(s);if(s<=0){clearInterval(tmr);alarm()}};tick();tmr=setInterval(tick,1000);try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
+function alarm(){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},700)}catch(e){}try{if(Notification.permission==="granted")new Notification("Timer pizza finito",{body:$("cn").textContent})}catch(e){}$("cm").insertAdjacentHTML("beforeend","<p><b>Tempo scaduto</b></p>")}
+addEventListener("beforeprint",()=>{$("proc").open=true});
+$("cuc").onclick=async()=>{ci=0;ck2.hidden=false;showC();try{wl=await navigator.wakeLock.request("screen")}catch(e){}};
+$("cx").onclick=()=>{ck2.hidden=true;clearInterval(tmr);try{wl&&wl.release()}catch(e){}};$("cp").onclick=()=>{ci--;showC()};$("cs").onclick=()=>{if(ci>=$("steps").children.length-1)$("cx").click();else{ci++;showC()}};
+try{const o=JSON.parse(localStorage.getItem("pizza-calc")||"{}");for(const k in o){const e=$(k);if(!e)continue;if(e.type==="checkbox")e.checked=o[k];else e.value=o[k]}if(!o.idr)$("idr").value=tgt();else if(+o.idr!==tgt())man=true}catch(e){}
+if(!$("stile").value)$("stile").value="nap";document.querySelectorAll("details.adv").forEach(d=>{if(d.querySelector("input:checked")||[...d.querySelectorAll("input[type=number]")].some(i=>i.value))d.open=true});
+document.querySelectorAll(".stepper button").forEach(b=>b.onclick=()=>{const e=$("n");e.value=Math.min(100,Math.max(1,(Math.round(+e.value)||1)+(+b.dataset.d)));calc()});
+$("copia").onclick=async()=>{const t=[...$("ris").querySelectorAll(".ing,.tip")].map(d=>d.innerText.replace(/\s*\n\s*/g,": ")).join("\n")+"\n\nProcedimento:\n"+[...$("steps").children].map((li,i)=>(i+1)+". "+[...li.childNodes].map(n=>n.textContent).join(" ")).join("\n");try{await navigator.clipboard.writeText(t);$("copia").textContent="Copiata ✓"}catch(e){$("copia").textContent="Non riuscita"}setTimeout(()=>$("copia").textContent="Copia",2000)};
+calc();
+</script>
+</body>
+</html>
