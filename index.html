@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Calcolatore impasto pizza diretto</title>
-<meta name="claude:search" content="Calcolatore per impasto della pizza a metodo diretto, senza frigo, biga o poolish. Si scelgono stile, numero e peso dei panetti, tipo di farina, idratazione, sale, olio, ore di lievitazione, temperatura, tipo di lievito (fresco, secco attivo, istantaneo) e tipo di forno, con idratazione impostata in base a stile e forno. Permette di mescolare due farine con controllo di compatibilità. Include le farine Barilla e Mulino Caputo come Pizzeria, Nuvola, Nuvola Super, Cuoco e Manitoba Oro con proteine e forza W. Calcola grammi di ogni ingrediente, un procedimento passo passo che cambia con ogni impostazione, con gli orari calcolati dall’ora di infornata, e avvisi sulla forza della farina. Pagina chiara con colori pomodoro e basilico.">
+<meta name="claude:search" content="Calcolatore per impasto della pizza a metodo diretto, senza frigo, biga o poolish. Si scelgono stile, numero e peso dei panetti, tipo di farina, idratazione, sale, olio, ore di lievitazione, temperatura, tipo di lievito (fresco, secco attivo, istantaneo) e tipo di forno, con idratazione impostata in base a stile e forno. Permette di mescolare due farine con controllo di compatibilità. Include le farine Barilla e Mulino Caputo come Pizzeria, Nuvola, Nuvola Super, Cuoco e Manitoba Oro con proteine e forza W. Calcola grammi di ogni ingrediente, un procedimento passo passo che cambia con ogni impostazione, con gli orari calcolati dall’ora di infornata, e avvisi sulla forza della farina. Linea del tempo, modalità cucina con timer e ricette salvate. Pagina chiara con colori pomodoro e basilico.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<script>try{const t=localStorage.getItem("pizza-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{--bg:#F4F4F2;--panel:#FFFFFF;--ink:#1B1B1B;--muted:#595957;--line:#D2D2CE;--accent:#B3261E;--basil:#1B1B1B;--warn-bg:#FFF4E5;--warn:#7A4100;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--panel:#1C1C1C;--ink:#F2F2F0;--muted:#A9A9A5;--line:#3A3A38;--accent:#E5675D;--basil:#F2F2F0;--warn-bg:#33270F;--warn:#F2C177;color-scheme:dark}}
@@ -66,6 +67,38 @@ details.proc{margin-top:1.2rem;border-top:1px solid var(--line);padding-top:.4re
 #cook{position:fixed;inset:0;z-index:20;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:.8rem;padding:calc(1rem + env(safe-area-inset-top,0px)) 1.2rem calc(1rem + env(safe-area-inset-bottom,0px))}
 #cook .txt{flex:1;overflow:auto;font-size:clamp(1.4rem,4.5vw,2.2rem);line-height:1.4;display:flex;flex-direction:column;justify-content:center}#cook .row2{display:flex;gap:.6rem}#cook .row2 .btn{flex:1;padding:.9rem}#cook .tm{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums;margin:.3rem 0}
 @media print{fieldset,.bar,.btn,.wiz,.nav,#cook,.cards,details.adv{display:none!important}.out{border:none;box-shadow:none;position:static}}
+
+:root{--green:#2E6B47}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--green:#7FC29B}}
+:root[data-theme=dark]{--green:#7FC29B}
+html{scroll-behavior:smooth}
+legend{font-size:1.15rem;letter-spacing:0;text-transform:none;color:var(--ink)}
+.ph{font-size:.85rem;letter-spacing:0;text-transform:none;color:var(--accent)}
+fieldset,.out{border-radius:16px}
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8px;border-radius:50%;background:var(--panel);border:4px solid var(--accent)}
+input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:8px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--panel);border:4px solid var(--accent)}
+button{transition:transform .12s,background-color .2s,border-color .2s,color .2s}button:active{transform:scale(.96)}
+.cards button:hover{border-color:var(--ink)}.head{flex-wrap:wrap}
+#tl{margin-bottom:1rem}#tl p{margin:0 0 .5rem;font-weight:600}
+.tlb{display:flex;gap:3px;height:12px}.tlb i{min-width:10px;border-radius:9px;transition:flex-grow .4s}
+.tlk{display:flex;justify-content:space-between;gap:.5rem;font-size:.85rem;margin-top:.35rem}.tlk span{border-left:4px solid;padding-left:.4rem}
+.c0{border-color:var(--ink)!important}.c1{border-color:var(--accent)!important}.c2{border-color:var(--green)!important}
+i.c0{background:var(--ink)}i.c1{background:var(--accent)}i.c2{background:var(--green)}
+.saved{display:flex;gap:.4rem;margin:.5rem 0}.saved input{flex:1;min-width:0;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}.saved .btn:first-of-type{flex:0 0 auto}.saved .load{flex:1}
+#chip{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:calc(5.2rem + env(safe-area-inset-bottom,0px));background:var(--accent);color:var(--panel);border:0;border-radius:99px;padding:.7rem 1.1rem;font:inherit;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg{height:6px;background:var(--line);border-radius:9px}.pg i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+fieldset:not([hidden]),details[open]>:not(summary),.warn,.note,#cook{animation:in .25s ease-out}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+#back{display:none;margin-bottom:.8rem}body.solo #back{display:inline-block}
+body.solo :is(.grid>div:first-child,h1,.intro,main>button,.bar,.note){display:none!important}
+body.solo .grid{grid-template-columns:minmax(0,1fr);max-width:680px;margin:0 auto}
+body.solo main{padding-bottom:2rem}body.solo .out{position:static;animation:in .3s ease-out}
+@media print{#chip,.saved{display:none!important}}
 </style>
 </head>
 <body>
@@ -135,7 +168,9 @@ document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",
 function blend(){const on=$("mix").checked;$("mixbox").hidden=!on;if(!on)return F[fs.value];const a=F[fs.value],b=F[fs2.value],q=+$("perc2").value/100,wa=WN[fs.value],wb=WN[fs2.value];$("perc2V").textContent=Math.round(q*100)+"%";$("perc1V").textContent=Math.round((1-q)*100)+"%";const W=Math.exp((1-q)*Math.log(wa[0])+q*Math.log(wb[0])),P=(1-q)*wa[1]+q*wb[1],lin=(x,y)=>Math.round((1-q)*x+q*y);return{mix:1,q,W,r:[lin(a.r[0],b.r[0]),lin(a.r[1],b.r[1])],max:W<200?6:W<250?8:W<290?12:W<320?18:24,d:lin(a.d,b.d),p:"≈ "+fmt(P,1),w:"≈ "+fmt(W)}}
 function frescoPct(h,t){const p=1.82/Math.pow(h,1.2)*Math.exp(-0.085*(t-23));return Math.min(2.5,Math.max(.02,p))}
 const fmt=(x,d=0)=>x.toLocaleString("it-IT",{minimumFractionDigits:d,maximumFractionDigits:d});
-function calc(){
+var raf=0;function calc(){raf||(raf=requestAnimationFrame(calcNow))}
+function setH(e,h){if(e._h===h)return false;e._h=h;e.innerHTML=h;return true}
+function calcNow(){cancelAnimationFrame(raf);raf=0;
 let n=Math.max(1,Math.round(+$("n").value)||1);const stl=$("stile").value,tg=stl==="teglia",sc=stl==="scar";$("tegbox").hidden=!(tg||sc);$("ta2w").hidden=sc;$("ta1l").textContent=sc?"Teglia tonda, diametro (cm)":"Teglia, lato A (cm)";if(tg)$("peso").value=Math.round((+$("ta1").value||30)*(+$("ta2").value||40)*.55);if(sc)$("peso").value=Math.round(Math.PI*Math.pow((+$("ta1").value||28)/2,2)*1.38);
 const peso=Math.max(50,+$("peso").value||250),f=blend();
 const idr=+$("idr").value,sale=+$("sale").value,olio=+$("olio").value,ore=+$("ore").value,t=+$("temp").value,lv=$("liev").value;
@@ -152,7 +187,7 @@ h+=`<div class="ing"><span>Olio EVO</span><b>${fmt(g.olio,1)} g</b></div>`;
 h+=`<div class="ing"><span>${nomeL}</span><b>${fmt(g.lievito,2)} g</b></div><p class="tot">Impasto totale ${fmt(tot)} g · ${n} ${n===1?"panetto":"panetti"} da ${fmt(peso)} g · lievito ${fmt(yp,2)}% sulla farina</p>`;
 if(g.lievito<.5){const x=g.lievito*100;h+=`<p class="tip">Dose piccola da pesare: sciogli 1 g di lievito in 100 g d’acqua, mescola e prelevane ${fmt(x,1)} g. Poi aggiungi solo ${fmt(g.acqua-x)} g d’acqua invece di ${fmt(g.acqua)} g.</p>`}
 const ta=Math.min(40,Math.max(4,72-2*t-(+$("imp").value)));h+=`<p class="tip">Temperatura dell’acqua consigliata: circa ${fmt(ta)} °C, per avere l’impasto intorno ai 24 °C a fine lavorazione.</p>`;
-$("ris").innerHTML=h;
+setH($("ris"),h)&&tween();
 const st=$("stile").value,im=$("imp").value,pu=Math.max(1,Math.round(ore*(ore<=4?.4:.3))),ap=ore-pu;
 const kt={"2":30,"6":25,"9":20}[im],fo=$("forno").value;let t0=null;if(fo){const[a,b]=fo.split(":").map(Number);t0=a*60+b-ore*60-kt}
 const ck=m=>{if(t0===null)return"";const pv=t0+m<0?" (giorno prima)":"";m=((Math.round(t0+m)%1440)+1440)%1440;return`<b>${String(Math.floor(m/60)).padStart(2,"0")}:${String(m%60).padStart(2,"0")}${pv}</b> – `};
@@ -170,8 +205,8 @@ const BK=st==="scar"?{casa:"Cuoci a 200 °C in forno statico, a mezza altezza, p
 const PH={casa:30,pietra:60,fornetto:20,portatile:25,legna:120}[ovn];L.push(`${ck(ore*60+kt-PH)}Accendi il forno: servono circa ${PH>=120?"1–2 ore":PH+" minuti"} per arrivare in temperatura.`);
 L.push(`${ck(ore*60+kt)}${ST[st]||ST.pers} ${BK}`);
 
-$("steps").innerHTML=L.map(x=>{const pl=x.replace(/<[^>]+>/g,"").replace(/^[\d:]+( \(giorno prima\))? – /,"");const p=[[/^Porta l/,"Impasto"],[/^Puntata/,"Puntata"],[/^(Dividi|Forma)/,"Staglio e appretto"],[/^Accendi il forno/,"Cottura"]].find(a=>a[0].test(pl));return`<li>${p?`<span class="ph">${p[1]}</span>`:""}${x}</li>`}).join("");
-syncCards();renderReco();$("psum").textContent=`Procedimento · ${L.length} passaggi`;$("barT").textContent=`${fmt(g.farina)} g farina · ${fmt(g.acqua)} g acqua · ${fmt(g.lievito,2)} g lievito`;
+setH($("steps"),L.map(x=>{const pl=x.replace(/<[^>]+>/g,"").replace(/^[\d:]+( \(giorno prima\))? – /,"");const p=[[/^Porta l/,"Impasto"],[/^Puntata/,"Puntata"],[/^(Dividi|Forma)/,"Staglio e appretto"],[/^Accendi il forno/,"Cottura"]].find(a=>a[0].test(pl));return`<li>${p?`<span class="ph">${p[1]}</span>`:""}${x}</li>`}).join(""));
+paint(kt,pu,ap,t0);syncCards();renderReco();$("psum").textContent=`Procedimento · ${L.length} passaggi`;$("barT").textContent=`${fmt(g.farina)} g farina · ${fmt(g.acqua)} g acqua · ${fmt(g.lievito,2)} g lievito`;
 try{const o={};document.querySelectorAll("input,select").forEach(e=>{if(e.id)o[e.id]=e.type==="checkbox"?e.checked:e.value});localStorage.setItem("pizza-calc",JSON.stringify(o))}catch(e){}
 const w=[];
 if(idr>rr[1]){const sg=Object.keys(F).filter(k=>F[k].r[0]+sh<=idr&&idr<=F[k].r[1]+sh).map(k=>F[k].n).slice(0,3);w.push(`La farina scelta non regge il ${idr}% d’acqua: il massimo consigliato è ${rr[1]}%. L’impasto rischia di essere appiccicoso e di non tenere la forma.${sg.length?" Farine adatte a questa idratazione: "+sg.join(", ")+".":" Abbassa l’idratazione."}`)}
@@ -188,7 +223,7 @@ if(st==="nap"&&(peso<180||peso>250))w.push("Per il disciplinare i panetti della 
 const tm=+$("tmis").value;if(tm>0){const r=Math.exp(.085*(tm-t)/2);if(tm<22||tm>26)w.push(`Impasto a ${fmt(tm,1)} °C (obiettivo 23–25 °C): la lievitazione sarà circa ${Math.round(Math.abs(r-1)*100)}% ${r<1?"più lenta":"più veloce"}. Considera circa ${fmt(ore/r,1)} h invece di ${ore} h.`)}
 const sl=g.sale/g.acqua*1000;if($("stile").value==="nap"&&(sl<40||sl>60))w.push(`Il disciplinare AVPN indica 40–60 g di sale per litro d’acqua: qui sono ${fmt(sl)} g.`);
 if(fr>=2.5)w.push("Tempo molto breve: il lievito è al massimo consigliato e il sapore sarà meno sviluppato.");
-const soft=/disciplinare|pietra di questo forno|Tempo molto breve|stanze così calde|Hai scelto|forza molto diversa|Impasto a/;$("avvisi").innerHTML=w.map(x=>soft.test(x)?`<div class="note">${x}</div>`:`<div class="warn"><b>Attenzione:</b> ${x}</div>`).join("");
+const soft=/disciplinare|pietra di questo forno|Tempo molto breve|stanze così calde|Hai scelto|forza molto diversa|Impasto a/;setH($("avvisi"),w.map(x=>soft.test(x)?`<div class="note">${x}</div>`:`<div class="warn"><b>Attenzione:</b> ${x}</div>`).join(""));
 }
 const fsets=[...document.querySelectorAll(".grid > div:first-child > fieldset")];let stp=0;
 const wiz=document.createElement("div");wiz.className="wiz";["Pizza","Farina","Lievitazione"].forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.textContent=(i+1)+" · "+n;b.onclick=()=>go(i);wiz.append(b)});fsets[0].before(wiz);
@@ -200,12 +235,12 @@ sel.hidden=true;const cds=document.createElement("div");cds.className="cards";
 [...sel.options].forEach(o=>{const b=document.createElement("button");b.type="button";b.dataset.v=o.value;b.innerHTML=`<b>${o.textContent.replace(/ \(.*\)/,"")}</b><small>${DESC[o.value]}</small>`;b.onclick=()=>{sel.value=o.value;sel.dispatchEvent(new Event("change"))};cds.append(b)});sel.before(cds);
 function syncCards(){cds.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===sel.value))}
 const reco=document.createElement("div");$("finfo").after(reco);
-function renderReco(){const st=sel.value,WR={nap:[260,330],rom:[220,290],scar:[270,340],teglia:[320,380]}[st];if(!WR){reco.innerHTML="";return}
+function renderReco(){const st=sel.value,WR={nap:[260,330],rom:[220,290],scar:[270,340],teglia:[320,380]}[st];if(!WR){setH(reco,"");return}
 const t=+$("temp").value,ore=+$("ore").value,idr=+$("idr").value,sh={rom:-5,scar:-6,teglia:5}[st]||0,N=/forte|manitoba|t1|integrale|cnuvola|cnsuper|cintegrale|bman|tg0/,mid=(WR[0]+WR[1])/2;
 const hrs=k=>Math.round(F[k].max*Math.min(1.3,Math.pow(2,(22-t)/8))),fit=k=>idr>=F[k].r[0]+sh&&idr<=F[k].r[1]+sh;
 const c=Object.keys(F).filter(k=>WN[k]&&WN[k][0]>=WR[0]&&WN[k][0]<=WR[1]&&!(st==="nap"&&N.test(k))),strict=c.filter(k=>fit(k)&&hrs(k)>=ore);
 const list=(strict.length?strict:c.filter(k=>fit(k)||hrs(k)>=ore)).sort((a,b)=>Math.abs(WN[a][0]-mid)-Math.abs(WN[b][0]-mid)).slice(0,4);
-reco.innerHTML=list.length?`<p class="tip">Farine consigliate per questo stile, con ${ore} h e ${idr}% d’acqua${strict.length?"":" (nessuna copre tutto: queste sono le più vicine)"}.${st==="nap"?" La napoletana richiede una 00.":""}</p><div class="cards">`+list.map(k=>`<button type="button" data-k="${k}" aria-pressed="${fs.value===k&&!$("mix").checked}"><b>${F[k].n}</b><small>W ${F[k].w}${/\d/.test(F[k].p)?" · "+F[k].p+"% proteine":""}</small></button>`).join("")+"</div>":`<p class="tip">Nessuna farina della lista è adatta a queste impostazioni: riduci le ore o cambia l’idratazione.</p>`;
+setH(reco,list.length?`<p class="tip">Farine consigliate per questo stile, con ${ore} h e ${idr}% d’acqua${strict.length?"":" (nessuna copre tutto: queste sono le più vicine)"}.${st==="nap"?" La napoletana richiede una 00.":""}</p><div class="cards">`+list.map(k=>`<button type="button" data-k="${k}" aria-pressed="${fs.value===k&&!$("mix").checked}"><b>${F[k].n}</b><small>W ${F[k].w}${/\d/.test(F[k].p)?" · "+F[k].p+"% proteine":""}</small></button>`).join("")+"</div>":`<p class="tip">Nessuna farina della lista è adatta a queste impostazioni: riduci le ore o cambia l’idratazione.</p>`);
 reco.querySelectorAll("button").forEach(b=>b.onclick=()=>{$("mix").checked=false;fs.value=b.dataset.k;fs.dispatchEvent(new Event("change"))})}
 function wrapR(a,b,t){const d=document.createElement("details");d.className="adv";d.innerHTML="<summary>"+t+"</summary>";a.before(d);let n=a;while(n){const nx=n.nextSibling;d.append(n);if(n===b)break;n=nx}return d}
 wrapR($("mix").parentElement,$("mixbox"),"Miscela di due farine");wrapR($("sale").closest(".row"),$("sale").closest(".row"),"Sale e olio");wrapR(document.querySelector("label[for=fdisp]"),$("fdisp"),"Parti dalla farina che hai");
@@ -214,21 +249,61 @@ dm.insertAdjacentHTML("beforeend",'<label for="tmis">Temperatura reale dell’im
 const tb=document.createElement("button");tb.type="button";tb.className="btn";tb.textContent="Tema chiaro/scuro";tb.style.cssText="float:right;font-size:.85rem";document.querySelector("h1").before(tb);
 tb.onclick=()=>{const r=document.documentElement,dk=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;r.dataset.theme=dk?"light":"dark";try{localStorage.setItem("pizza-theme",r.dataset.theme)}catch(e){}};
 try{const th=localStorage.getItem("pizza-theme");if(th)document.documentElement.dataset.theme=th}catch(e){}
-const ck2=document.createElement("div");ck2.id="cook";ck2.hidden=true;ck2.innerHTML='<div class="row2"><button type="button" class="btn" id="cx">Chiudi</button><span id="cn" style="flex:2;text-align:center;align-self:center"></span></div><div class="txt" id="ct"></div><div id="cm"></div><div class="row2"><button type="button" class="btn" id="cp">Indietro</button><button type="button" class="btn" id="cs">Avanti</button></div>';document.body.append(ck2);
+const ck2=document.createElement("div");ck2.id="cook";ck2.hidden=true;ck2.innerHTML='<div class="row2"><button type="button" class="btn" id="cx">Chiudi</button><span id="cn" style="flex:2;text-align:center;align-self:center"></span></div><div class="pg"><i id="pg"></i></div><div class="txt" id="ct"></div><div id="cm"></div><div class="row2"><button type="button" class="btn" id="cp">Indietro</button><button type="button" class="btn" id="cs">Avanti</button></div>';document.body.append(ck2);
 let ci=0,tmr=null,wl=null;const fmtT=s=>{const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":":"")+String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
-function showC(){clearInterval(tmr);const li=[...$("steps").children];if(!li.length)return;ci=Math.max(0,Math.min(li.length-1,ci));$("cn").textContent=`Passo ${ci+1} di ${li.length}`;const x=li[ci],ph=x.querySelector(".ph");$("ct").innerHTML=(ph?`<div class="ph">${ph.textContent}</div>`:"")+x.innerHTML.replace(/<span class="ph">.*?<\/span>/,"");
+function showC(){const li=[...$("steps").children];if(!li.length)return;ci=Math.max(0,Math.min(li.length-1,ci));$("cn").textContent=`Passo ${ci+1} di ${li.length}`;const x=li[ci],ph=x.querySelector(".ph");$("ct").innerHTML=(ph?`<div class="ph">${ph.textContent}</div>`:"")+x.innerHTML.replace(/<span class="ph">.*?<\/span>/,"");
 const tx=x.textContent,h=tx.match(/(\d+) h/),mi=tx.match(/(\d+)(?:–(\d+))? minuti/);let m=null;if(h&&/Puntata|appretto/.test(tx))m=+h[1]*60;else if(mi)m=Math.round((+mi[1]+(+mi[2]||+mi[1]))/2);
-$("cm").innerHTML=m?`<div class="tm" id="tv">${fmtT(m*60)}</div><button type="button" class="btn" id="tg">Avvia timer da ${m} min</button>`:"";if(m)$("tg").onclick=()=>startT(m);$("cp").disabled=ci===0;$("cs").textContent=ci===li.length-1?"Fine":"Avanti"}
-function startT(m){clearInterval(tmr);const end=Date.now()+m*60000,tv=$("tv");const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));tv.textContent=fmtT(s);if(s<=0){clearInterval(tmr);alarm()}};tick();tmr=setInterval(tick,1000);try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}
-function alarm(){try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator();o.connect(c.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();c.close()},700)}catch(e){}try{if(Notification.permission==="granted")new Notification("Timer pizza finito",{body:$("cn").textContent})}catch(e){}$("cm").insertAdjacentHTML("beforeend","<p><b>Tempo scaduto</b></p>")}
+$("cm").innerHTML=m?`<div class="tm" id="tv">${fmtT(m*60)}</div><button type="button" class="btn" id="tg">Avvia timer da ${m} min</button>`:"";if(m)$("tg").onclick=()=>startT(m);$("pg").style.width=(ci+1)/li.length*100+"%";$("ct").animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches&&$("ct").animate([{opacity:0,transform:"translateX(16px)"},{opacity:1,transform:"none"}],200);$("cp").disabled=ci===0;$("cs").textContent=ci===li.length-1?"Fine":"Avanti"}
+const chip=document.createElement("button");chip.id="chip";chip.type="button";chip.hidden=true;document.body.append(chip);
+let tm_={},ac=null,arm=0;
+const saveT=()=>{try{localStorage.setItem("pizza-timer",JSON.stringify(tm_))}catch(e){}};
+function tick(){if(!tm_.end)return;const s=Math.max(0,Math.round((tm_.end-Date.now())/1000));chip.hidden=false;if(Date.now()>arm)chip.textContent=`Timer passo ${tm_.p}: ${fmtT(s)}  ✕`;if(!s){clearInterval(tmr);tm_={};saveT();chip.textContent="Tempo scaduto ✕";alarm()}}
+function runT(){clearInterval(tmr);tmr=setInterval(tick,500);tick()}
+function startT(m){tm_={end:Date.now()+m*60000,p:ci+1};arm=0;saveT();runT();try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}try{if(Notification.permission==="default")Notification.requestPermission()}catch(e){}}
+chip.onclick=()=>{if(tm_.end&&Date.now()>arm){arm=Date.now()+3000;chip.textContent="Tocca ancora per annullare";return}clearInterval(tmr);tm_={};saveT();chip.hidden=true};
+function alarm(){try{navigator.vibrate([300,150,300,150,300])}catch(e){}try{const o=ac.createOscillator();o.connect(ac.destination);o.frequency.value=880;o.start();o.stop(ac.currentTime+1)}catch(e){}try{if(Notification.permission==="granted")new Notification("Timer pizza finito")}catch(e){}}
+try{tm_=JSON.parse(localStorage.getItem("pizza-timer"))||{};if(tm_.end>Date.now())runT();else tm_={}}catch(e){}
+addEventListener("keydown",e=>{if(ck2.hidden)return;const b={Escape:"cx",ArrowLeft:"cp",ArrowRight:"cs"}[e.key];if(b)$(b).click()});
+let tx=0;ck2.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});ck2.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>70){ci+=d<0?1:-1;showC()}},{passive:true});
+document.addEventListener("visibilitychange",async()=>{if(!document.hidden&&!ck2.hidden)try{wl=await navigator.wakeLock.request("screen")}catch(e){}});
 addEventListener("beforeprint",()=>{$("proc").open=true});
 $("cuc").onclick=async()=>{ci=0;ck2.hidden=false;showC();try{wl=await navigator.wakeLock.request("screen")}catch(e){}};
-$("cx").onclick=()=>{ck2.hidden=true;clearInterval(tmr);try{wl&&wl.release()}catch(e){}};$("cp").onclick=()=>{ci--;showC()};$("cs").onclick=()=>{if(ci>=$("steps").children.length-1)$("cx").click();else{ci++;showC()}};
+$("cx").onclick=()=>{ck2.hidden=true;try{wl&&wl.release()}catch(e){}};$("cp").onclick=()=>{ci--;showC()};$("cs").onclick=()=>{if(ci>=$("steps").children.length-1)$("cx").click();else{ci++;showC()}};
+const DEF=state();
 try{const o=JSON.parse(localStorage.getItem("pizza-calc")||"{}");for(const k in o){const e=$(k);if(!e)continue;if(e.type==="checkbox")e.checked=o[k];else e.value=o[k]}if(!o.idr)$("idr").value=tgt();else if(+o.idr!==tgt())man=true}catch(e){}
 if(!$("stile").value)$("stile").value="nap";document.querySelectorAll("details.adv").forEach(d=>{if(d.querySelector("input:checked")||[...d.querySelectorAll("input[type=number]")].some(i=>i.value))d.open=true});
-document.querySelectorAll(".stepper button").forEach(b=>b.onclick=()=>{const e=$("n");e.value=Math.min(100,Math.max(1,(Math.round(+e.value)||1)+(+b.dataset.d)));calc()});
-$("copia").onclick=async()=>{const t=[...$("ris").querySelectorAll(".ing,.tip")].map(d=>d.innerText.replace(/\s*\n\s*/g,": ")).join("\n")+"\n\nProcedimento:\n"+[...$("steps").children].map((li,i)=>(i+1)+". "+[...li.childNodes].map(n=>n.textContent).join(" ")).join("\n");try{await navigator.clipboard.writeText(t);$("copia").textContent="Copiata ✓"}catch(e){$("copia").textContent="Non riuscita"}setTimeout(()=>$("copia").textContent="Copia",2000)};
-calc();
+document.querySelectorAll(".stepper button").forEach(b=>b.onclick=()=>{$("fdisp").value="";const e=$("n");e.value=Math.min(100,Math.max(1,(Math.round(+e.value)||1)+(+b.dataset.d)));calc()});
+const recipeText=()=>[...$("ris").querySelectorAll(".ing,.tot,.tip")].map(d=>d.innerText.replace(/\s*\n\s*/g,": ")).join("\n")+"\n\nProcedimento:\n"+[...$("steps").children].map((li,i)=>(i+1)+". "+[...li.childNodes].map(n=>n.textContent).join(" ")).join("\n");
+if(navigator.share){const c=$("copia").cloneNode();c.id="share";c.textContent="Condividi";$("copia").after(" ",c);c.onclick=()=>navigator.share({title:"Impasto pizza",text:recipeText()}).catch(()=>{})}
+$("copia").onclick=async()=>{const t=recipeText();try{await navigator.clipboard.writeText(t);$("copia").textContent="Copiata ✓"}catch(e){$("copia").textContent="Non riuscita"}setTimeout(()=>$("copia").textContent="Copia",2000)};
+$("n").addEventListener("input",()=>{$("fdisp").value=""});
+const tl=document.createElement("div");tl.id="tl";$("ris").before(tl);
+tl.innerHTML='<p></p><div class="tlb"><i class="c0"></i><i class="c1"></i><i class="c2"></i></div><div class="tlk"><span class="c0"></span><span class="c1"></span><span class="c2"></span></div>';
+function paint(kt,pu,ap,t0){const hm=m=>{const d=((m%1440)+1440)%1440;return String(d/60|0).padStart(2,"0")+":"+String(d%60).padStart(2,"0")};
+let at=t0;[["Impasto",kt,kt+" min"],["Puntata",pu*60,pu+" h"],["Appretto",ap*60,ap+" h"]].forEach(([n,m,d],i)=>{tl.querySelectorAll("i")[i].style.flex=m+" 1 0";tl.querySelectorAll(".tlk span")[i].innerHTML=`<b>${n}</b><br>${at===null?"":hm(at)+", "}${d}`;if(at!==null)at+=m});
+tl.firstChild.textContent=t0===null?"Tempi di lavorazione":`Inizia alle ${hm(t0)}${t0<0?" del giorno prima":""}, inforna alle ${$("forno").value}`;
+document.querySelectorAll("input[type=range]").forEach(r=>r.style.setProperty("--p",(r.value-r.min)/(r.max-r.min)*100+"%"))}
+let prev=[];
+function tween(){const bs=[...$("ris").querySelectorAll(".ing b")],old=prev;prev=bs.map(b=>b.textContent);if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+const num=x=>parseFloat(x.replace(/\./g,"").replace(",","."));bs.forEach((b,i)=>{const end=prev[i];if(!old[i]||old[i]===end)return;const a=num(old[i]),z=num(end),d=((end.split(",")[1]||"").match(/\d/g)||[]).length,s0=performance.now();
+const f=now=>{const p=Math.min(1,Math.max(0,(now-s0)/300));b.textContent=p<1?fmt(a+(z-a)*(1-(1-p)**3),d)+" g":end;if(p<1)requestAnimationFrame(f)};f(s0)})}
+function state(){const o={};document.querySelectorAll("input[id],select[id]").forEach(e=>o[e.id]=e.type==="checkbox"?e.checked:e.value);return o}
+function apply(o){for(const k in o){const e=$(k);if(e)e[e.type==="checkbox"?"checked":"value"]=o[k]}man=+$("idr").value!==tgt();calc()}
+let saved=[];try{saved=JSON.parse(localStorage.getItem("pizza-saved"))||[]}catch(e){}
+const my=document.createElement("details");my.className="adv";my.innerHTML='<summary>Le mie ricette</summary><div class="saved"><input placeholder="Nome, es. Sabato sera" aria-label="Nome della ricetta" maxlength="40"><button type="button" class="btn">Salva</button></div><div></div><button type="button" class="btn">Ripristina valori iniziali</button>';nav.after(my);
+const[nm,sv]=my.querySelector(".saved").children,[list,rs]=[my.children[2],my.children[3]];
+const store=()=>{try{localStorage.setItem("pizza-saved",JSON.stringify(saved))}catch(e){}draw()};
+function draw(){list.replaceChildren(...saved.map((r,i)=>{const d=document.createElement("div");d.className="saved";const l=document.createElement("button"),x=document.createElement("button");l.type=x.type="button";l.className="btn load";x.className="btn";l.textContent=r.n;x.textContent="Elimina";l.onclick=()=>apply(r.s);x.onclick=()=>{if(x.textContent==="Elimina"){x.textContent="Confermi?";return}saved.splice(i,1);store()};d.append(l,x);return d}))}
+sv.onclick=()=>{const n=nm.value.trim()||"Ricetta "+(saved.length+1);saved=saved.filter(r=>r.n!==n);saved.unshift({n,s:state()});nm.value="";store()};
+rs.onclick=()=>{apply(DEF);$("idr").value=tgt();man=false};
+draw();calcNow();
+const back=document.createElement("button");back.type="button";back.className="btn";back.id="back";back.textContent="← Modifica impostazioni";$("ricetta").prepend(back);
+function show(on){document.body.classList.toggle("solo",on);if(on)$("proc").open=true;scrollTo(0,0)}
+function openR(){calcNow();show(true);try{history.pushState({solo:1},"")}catch(e){}}
+$("nx").onclick=()=>{if(stp<2)go(stp+1);else openR()};
+document.querySelector(".bar a").onclick=e=>{e.preventDefault();openR()};
+back.onclick=()=>{show(false);try{if(history.state&&history.state.solo)history.back()}catch(e){}};
+addEventListener("popstate",e=>show(!!(e.state&&e.state.solo)));
 </script>
 </body>
 </html>
